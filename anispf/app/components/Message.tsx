@@ -3,7 +3,6 @@
 import { motion, useInView } from "framer-motion"
 import { Send, Mail, Phone, DollarSign, User } from "lucide-react"
 import { useRef, useState } from "react"
-import emailjs from "emailjs-com"
 
 export default function Message() {
   const ref = useRef(null)
@@ -29,18 +28,11 @@ export default function Message() {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-
-  const serviceId = "service_m1cs6zm"
-  const templateId = "template_7500ntd"
-  const publicKey = "hkvXKdFB92H-Nrbuh"
-
   const isValidPhone = (phone: string) =>
     /^(\+?\d{10,15}|0\d{9,14})$/.test(phone.trim())
 
-
   const isValidBudget = (budget: string) =>
     budget.trim().length > 0
-
 
   const isValidName = (name: string) =>
     name.trim().length >= 2
@@ -79,18 +71,24 @@ export default function Message() {
 
     setSending(true)
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          from_name: form.name,
-          from_email: form.email,
-          phone: form.phone,
-          budget: form.budget,
-          message: form.message,
-        },
-        publicKey
-      )
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        if (res.status === 429) {
+          setError("You've sent too many messages. Please wait 15 minutes before trying again.")
+        } else {
+          setError(data.error || "Failed to send message. Please try again.")
+        }
+        setSending(false)
+        return
+      }
+
       setCustomAlert("Your message has been sent! Thank you for reaching out.")
       setForm({
         name: "",
@@ -99,7 +97,7 @@ export default function Message() {
         budget: "",
         message: "",
       })
-    } catch (error) {
+    } catch {
       setCustomAlert("An error occurred while sending your message. Please try again.")
     }
     setSending(false)
