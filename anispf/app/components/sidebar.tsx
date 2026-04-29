@@ -135,7 +135,7 @@ export default function Sidebar() {
 									exit={{ opacity: 0 }}
 									className="text-center"
 								>
-									<p className="text-sm text-gray-400">© 2024 Portfolio</p>
+									<p className="text-sm text-gray-400">© 2025 Likou Yani</p>
 								</motion.div>
 							)}
 						</AnimatePresence>

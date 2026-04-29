@@ -78,6 +78,8 @@ export default function Hero() {
   return (
     <section
       className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gray-900"
+      itemScope
+      itemType="https://schema.org/Person"
     >
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
@@ -107,6 +109,20 @@ export default function Hero() {
             <span className="text-purple-300 font-medium">Welcome to my digital space</span>
           </motion.div>
         </motion.div>
+
+        {/* Developer name — prominent for SEO */}
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-200 mb-2 tracking-wide"
+        >
+          <span itemProp="name">Likou Yani</span>
+        </motion.h2>
+        <meta itemProp="alternateName" content="Yani Anis" />
+        <meta itemProp="alternateName" content="Likou Anis" />
+        <meta itemProp="alternateName" content="Anis Likou" />
+        <meta itemProp="jobTitle" content="Full-Stack Developer" />
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
@@ -139,8 +155,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           className="text-base sm:text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed"
+          itemProp="description"
         >
-          Crafting exceptional digital experiences through innovative design and cutting-edge technology. Let's build
+          Hi, I'm <strong className="text-white">Likou Yani (Anis)</strong> — crafting exceptional digital experiences through innovative design and cutting-edge technology. Let's build
           something extraordinary together.
         </motion.p>
 
